@@ -365,6 +365,47 @@ select{
         display:none !important;
     }
 }
+/* Complemento restrito aos horários de múltiplas marcações. */
+.opcoes input[type="checkbox"]{
+    margin:3px 3px 0 5px;
+}
+/* Preserva duas ocorrências na mesma folha A4 quando os novos horários
+   ocupam mais espaço, sem reorganizar os campos do formulário. */
+@media print{
+    .folha:has(#ocorrencia2[style*="block"]):has(.multiplos){
+        zoom:0.93;
+        margin:0 auto;
+    }
+}
+.horarios-marcacao{
+    flex:1;
+    min-width:250px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 10px;
+    align-items:flex-end;
+}
+.horarios-marcacao [hidden]{
+    display:none !important;
+}
+.horarios-marcacao .horario-registro{
+    flex:1 1 205px;
+    display:flex;
+    gap:5px;
+    align-items:flex-end;
+}
+.horarios-marcacao .horario-registro input{
+    min-width:80px;
+    width:90px;
+}
+.horarios-marcacao:not(.multiplos) .horario-registro span{
+    display:none;
+}
+.horarios-marcacao:not(.multiplos) .horario-registro input{
+    min-width:250px;
+    width:auto;
+}
+
 </style>
 </head>
 
@@ -439,7 +480,6 @@ select{
                         <option value="">Selecionar empregador</option>
                         <option value="16.637.947/0002-29">16.637.947/0002-29 - Gds Logistica Filial</option>
                         <option value="55.990.578/0001-24">55.990.578/0001-24 - CDSP2 Logistica Ltda</option>
-                        <option value="29.727.360/0001-71">29.727.360/0001-71 - GdsLog Soluções Ltda</option>
                         <option value="16.637.947/0001-48">16.637.947/0001-48 - GDS Logistica Ltda</option>
                         <option value="29.727.360/0002-52">29.727.360/0002-52 - Gdslog Solucoes LTDA</option>
                     </select>
@@ -478,15 +518,21 @@ select{
             <div class="pergunta">Qual registro não foi marcado</div>
 
             <div class="opcoes">
-                <label><input type="radio" name="reg1"> Entrada</label>
-                <label><input type="radio" name="reg1"> Saída Intervalo</label>
-                <label><input type="radio" name="reg1"> Retorno Intervalo</label>
-                <label><input type="radio" name="reg1"> Saída</label>
+                <label><input type="checkbox" name="reg1" value="0"> Entrada</label>
+                <label><input type="checkbox" name="reg1" value="1"> Saída Intervalo</label>
+                <label><input type="checkbox" name="reg1" value="2"> Retorno Intervalo</label>
+                <label><input type="checkbox" name="reg1" value="3"> Saída</label>
             </div>
 
-            <div class="linha-texto">
+            <div class="linha-texto linha-horarios">
                 <label>Horário devido da marcação:</label>
-                <input type="time">
+                <div class="horarios-marcacao">
+                    <input type="time" class="horario-inicial" aria-label="Horário devido da marcação">
+                    <label class="horario-registro" data-registro="0" hidden><span>Entrada:</span><input type="time" aria-label="Horário de Entrada" disabled></label>
+                    <label class="horario-registro" data-registro="1" hidden><span>Saída Intervalo:</span><input type="time" aria-label="Horário de Saída Intervalo" disabled></label>
+                    <label class="horario-registro" data-registro="2" hidden><span>Retorno Intervalo:</span><input type="time" aria-label="Horário de Retorno Intervalo" disabled></label>
+                    <label class="horario-registro" data-registro="3" hidden><span>Saída:</span><input type="time" aria-label="Horário de Saída" disabled></label>
+                </div>
             </div>
 
             <div class="linha-texto">
@@ -532,7 +578,6 @@ select{
                         <option value="">Selecionar empregador</option>
                         <option value="16.637.947/0002-29">16.637.947/0002-29 - Gds Logistica Filial</option>
                         <option value="55.990.578/0001-24">55.990.578/0001-24 - CDSP2 Logistica Ltda</option>
-                        <option value="29.727.360/0001-71">29.727.360/0001-71 - GdsLog Soluções Ltda</option>
                     </select>
                 </div>
 
@@ -569,15 +614,21 @@ select{
             <div class="pergunta">Qual registro não foi marcado</div>
 
             <div class="opcoes">
-                <label><input type="radio" name="reg2"> Entrada</label>
-                <label><input type="radio" name="reg2"> Saída Intervalo</label>
-                <label><input type="radio" name="reg2"> Retorno Intervalo</label>
-                <label><input type="radio" name="reg2"> Saída</label>
+                <label><input type="checkbox" name="reg2" value="0"> Entrada</label>
+                <label><input type="checkbox" name="reg2" value="1"> Saída Intervalo</label>
+                <label><input type="checkbox" name="reg2" value="2"> Retorno Intervalo</label>
+                <label><input type="checkbox" name="reg2" value="3"> Saída</label>
             </div>
 
-            <div class="linha-texto">
+            <div class="linha-texto linha-horarios">
                 <label>Horário devido da marcação:</label>
-                <input type="time">
+                <div class="horarios-marcacao">
+                    <input type="time" class="horario-inicial" aria-label="Horário devido da marcação">
+                    <label class="horario-registro" data-registro="0" hidden><span>Entrada:</span><input type="time" aria-label="Horário de Entrada" disabled></label>
+                    <label class="horario-registro" data-registro="1" hidden><span>Saída Intervalo:</span><input type="time" aria-label="Horário de Saída Intervalo" disabled></label>
+                    <label class="horario-registro" data-registro="2" hidden><span>Retorno Intervalo:</span><input type="time" aria-label="Horário de Retorno Intervalo" disabled></label>
+                    <label class="horario-registro" data-registro="3" hidden><span>Saída:</span><input type="time" aria-label="Horário de Saída" disabled></label>
+                </div>
             </div>
 
             <div class="linha-texto">
@@ -960,11 +1011,11 @@ document.addEventListener("DOMContentLoaded", () => {
         "70052981100": "16.637.947/0002-29",
         "57616012817": "16.637.947/0002-29",
         "48533720831": "16.637.947/0002-29",
-        // LOG
-        "39882386865": "29.727.360/0001-71"
+        // LOG — colaboradores transferidos para a FILIAL
+        "39882386865": "16.637.947/0002-29"
     };
 
-    // Colaboradores GDS LOG: CNPJ confirmado pelo responsável.
+    // Colaboradores anteriormente vinculados à GDS LOG, agora na FILIAL.
     const cpfsGdsLog = new Set([
         "23319637894", "44164538848", "29383009802", "47419835870",
         "48856375893", "42347938843", "57287232847", "40147597846",
@@ -976,7 +1027,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ]);
     function obterCnpjColaborador(cpf){
         if(cnpjPorCPF[cpf]) return cnpjPorCPF[cpf];
-        return cpfsGdsLog.has(cpf) ? '29.727.360/0001-71' : '';
+        return cpfsGdsLog.has(cpf) ? '16.637.947/0002-29' : '';
     }
 
     function inicializarCNPJAutomatico(){
@@ -1013,7 +1064,63 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
+<!-- COMPLEMENTO ISOLADO: múltiplas marcações para o mesmo colaborador e data. -->
+<script>
+(function(){
+    "use strict";
+
+    function inicializarHorarios(){
+        document.querySelectorAll('.ocorrencia').forEach(ocorrencia => {
+            const opcoes = Array.from(ocorrencia.querySelectorAll('.opcoes input[type="checkbox"]'));
+            const area = ocorrencia.querySelector('.horarios-marcacao');
+            const inicial = area.querySelector('.horario-inicial');
+            const campos = Array.from(area.querySelectorAll('.horario-registro'));
+            let quantidadeAnterior = 0;
+
+            function atualizarHorarios(){
+                const selecionados = opcoes.filter(opcao => opcao.checked);
+                const quantidade = selecionados.length;
+
+                // Mantém o preenchimento prévio de um horário, se houver.
+                if(quantidadeAnterior === 0 && quantidade === 1){
+                    const primeiro = campos.find(campo => campo.dataset.registro === selecionados[0].value);
+                    if(inicial.value && !primeiro.querySelector('input').value){
+                        primeiro.querySelector('input').value = inicial.value;
+                    }
+                    inicial.value = '';
+                }
+
+                inicial.hidden = quantidade > 0;
+                inicial.disabled = quantidade > 0;
+                area.classList.toggle('multiplos', quantidade > 1);
+
+                campos.forEach(campo => {
+                    const ativo = selecionados.some(opcao => opcao.value === campo.dataset.registro);
+                    const horario = campo.querySelector('input');
+                    campo.hidden = !ativo;
+                    horario.disabled = !ativo;
+                    // Uma marcação desmarcada não deixa um horário incorreto para impressão.
+                    if(!ativo) horario.value = '';
+                });
+                quantidadeAnterior = quantidade;
+            }
+
+            opcoes.forEach(opcao => opcao.addEventListener('change', atualizarHorarios));
+            atualizarHorarios();
+        });
+    }
+
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', inicializarHorarios);
+    }else{
+        inicializarHorarios();
+    }
+})();
+</script>
+
 </body>
 </html>
+
+            
 
             
